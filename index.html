@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arthals' ink</title>
+    <style>
+        /* ================= 1. 全局变量 & 基础设置 ================= */
+        :root {
+            --bg-body: #050505;
+            --text-main: #ffffff;
+            --text-secondary: #999999;
+            --text-muted: #666666;
+            --accent-color: #3eaf7c;
+            --status-ongoing: #e6a23c;
+            --status-completed: #3eaf7c;
+            --card-bg: #1c1c1e;
+            --card-bg-hover: #2c2c2e;
+            --border-light: rgba(255, 255, 255, 0.06);
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "SF Mono", "Menlo", "Monaco", "Courier New", monospace;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            margin: 0; padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.2s; }
+        a:hover { color: var(--accent-color); }
+
+        /* ================= 2. 布局 ================= */
+        .container {
+            max-width: 1100px; margin: 0 auto; padding: 60px 40px;
+            display: flex; flex-direction: row; gap: 80px;
+        }
+        @media (max-width: 850px) { .container { flex-direction: column; gap: 40px; padding: 30px 20px; } }
+
+        /* Sidebar */
+        .sidebar { flex: 0 0 260px; }
+        .profile-sticky { position: sticky; top: 40px; }
+        .avatar {
+            width: 125px; height: 125px; border-radius: 50%;
+            background-color: #222;
+            background-image: url('src/img/face.jpg');
+            background-size: cover;
+            background-position: center center;
+            margin-bottom: 20px; border: 2px solid #1a1a1a;
+            overflow: hidden;
+        }
+        .site-title { font-size: 1.8rem; font-weight: 700; margin: 0 0 6px 0; color: #fff; letter-spacing: -0.5px; }
+        .site-subtitle { color: var(--text-secondary); font-size: 0.95rem; display: block; margin-bottom: 20px; }
+        .location { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
+        .social-links { display: flex; gap: 15px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; }
+        .social-links a { color: var(--text-secondary); }
+        .social-links a:hover { color: #fff; text-decoration: underline; }
+        .nav-menu { list-style: none; padding: 0; margin: 0; }
+        .nav-menu li { margin-bottom: 12px; }
+        .nav-menu a { font-size: 1rem; color: var(--text-secondary); font-weight: 500; display: block; }
+        .nav-menu a:hover, .nav-menu a.active { color: #fff; }
+
+        /* Main Content */
+        .main-content { flex: 1; min-width: 0; }
+        section { margin-bottom: 80px; scroll-margin-top: 40px; }
+        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+        .section-title { font-size: 1.4rem; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.3px; }
+        .view-all { font-size: 0.9rem; color: var(--text-muted); }
+        .view-all:hover { color: var(--text-main); }
+
+        /* About */
+        .intro-text p { color: #d1d1d6; font-size: 1rem; margin-bottom: 16px; line-height: 1.7; }
+        .btn-more {
+            display: inline-block; margin-top: 10px; padding: 8px 18px;
+            background-color: var(--card-bg); border: 1px solid var(--border-light);
+            color: var(--text-secondary); border-radius: 20px; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;
+        }
+        .btn-more:hover { background-color: var(--card-bg-hover); color: #fff; border-color: rgba(255,255,255,0.2); }
+
+        /* Papers Section */
+        .paper-legend {
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-family: var(--font-mono);
+            display: flex; gap: 25px;
+        }
+        .paper-legend span { display: inline-flex; align-items: center; gap: 5px; }
+        .symbol-highlight { color: var(--accent-color); font-weight: bold; font-size: 1rem; line-height: 1; }
+
+        .paper-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .paper-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .paper-item:hover { background-color: rgba(255, 255, 255, 0.08); transform: translateX(2px); border-color: rgba(255,255,255,0.15); }
+
+        .paper-year {
+            font-family: var(--font-mono); font-size: 0.9rem; color: #a1a1aa;
+            min-width: 50px; margin-right: 20px; font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .paper-details {
+            flex: 1; display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+        }
+
+        .paper-title {
+            font-size: 1.05rem; color: #ffffff; font-weight: 600;
+            line-height: 1.4; margin-bottom: 2px;
+        }
+
+        .paper-author {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.5;
+            white-space: normal;
+        }
+        .paper-author strong { color: #fff; font-weight: 600; }
+
+        .paper-venue {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .paper-arrow {
+            color: var(--text-muted); font-size: 1.1rem; opacity: 0.6; margin-left: 15px;
+            transition: all 0.2s; margin-top: 2px;
+        }
+        .paper-item:hover .paper-arrow { opacity: 1; color: #fff; transform: translateX(4px); }
+
+        /* Projects */
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .project-card {
+            background-color: var(--card-bg); border: 1px solid var(--border-light);
+            border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px;
+            transition: all 0.2s ease; height: 100%;
+        }
+        .project-card:hover { background-color: var(--card-bg-hover); transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .project-title { font-size: 1.05rem; font-weight: 600; color: #fff; margin: 0; }
+        .project-icon { font-size: 1rem; color: var(--text-muted); transition: color 0.2s; }
+        .project-card:hover .project-icon { color: #fff; }
+        .project-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+        .project-tag {
+            font-size: 0.75rem; color: var(--text-muted); background-color: rgba(255,255,255,0.05);
+            padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); font-family: var(--font-mono);
+        }
+
+        /* Lists (Posts, Novels & Awards) */
+        .post-list { display: flex; flex-direction: column; gap: 10px; }
+        .post-item {
+            display: flex; align-items: center; justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-light);
+            padding: 14px 20px; border-radius: 12px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .post-item:hover { background-color: rgba(255, 255, 255, 0.08); transform: translateX(2px); border-color: rgba(255,255,255,0.15); }
+        .post-date { font-family: var(--font-mono); font-size: 0.85rem; color: #a1a1aa; min-width: 110px; margin-right: 20px; }
+        .status-ongoing { color: var(--status-ongoing); font-weight: 600; }
+        .status-completed { color: var(--status-completed); font-weight: 600; }
+        .post-title-text { flex: 1; font-size: 0.95rem; color: #eeeeee; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .post-arrow { color: var(--text-muted); font-size: 1.1rem; opacity: 0.6; transition: all 0.2s; margin-left: 10px; }
+        .post-item:hover .post-arrow { opacity: 1; color: #fff; transform: translateX(4px); }
+        
+        .novel-wechat-logo {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            opacity: 0.7;
+            transition: all 0.2s;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .post-item:hover .novel-wechat-logo {
+            opacity: 1;
+        }
+        
+        /* 确保小说部分的箭头和logo正确对齐 */
+        #novels .post-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        #novels .post-arrow {
+            margin-left: 0;
+        }
+
+        /* Education */
+        #education-section { display: flex; flex-direction: column; gap: 20px; }
+        .edu-section-title { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+        .edu-list { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .edu-card {
+            position: relative; background-color: var(--card-bg); border-radius: 16px; padding: 24px 28px;
+            border: 1px solid var(--border-light); overflow: hidden; transition: transform 0.2s;
+        }
+        .edu-card:hover { background-color: var(--card-bg-hover); transform: translateY(-2px); }
+        .edu-content { position: relative; z-index: 2; }
+        .edu-school { font-size: 1.1rem; font-weight: 700; color: #fff; display: block; margin-bottom: 6px; }
+        .edu-degree { font-size: 0.95rem; color: #999; display: block; margin-bottom: 6px; }
+        .edu-date { font-size: 0.85rem; color: #999; font-family: var(--font-mono); }
+
+        .edu-bg-logo {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            width: 100px; height: 100px; opacity: 0.5; z-index: 1; pointer-events: none; filter: grayscale(0.2);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 100px; padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .quote {
+            font-style: italic; color: var(--text-secondary);
+            margin-bottom: 12px; display: block; font-size: 0.95rem; opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .post-date, .paper-year { display: none; }
+            .post-item, .paper-item { padding: 12px 15px; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="profile-sticky">
+            <div class="avatar"></div>
+            <h1 class="site-title">Renye Zhang</h1>
+            <span class="site-subtitle">CS student / Writer</span>
+
+            <div class="location">
+                Jiangxi, China
+            </div>
+
+            <div class="social-links">
+                <a href="#">GitHub</a>
+                <a href="#">Email</a>
+                <a href="#">Google Scholar</a>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#papers">Papers</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#novels">Novels</a></li>
+                    <li><a href="#posts">Blog</a></li>
+                    <li><a href="#education-section">Education</a></li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="about">
+            <div class="intro-text">
+                <p>This guy is lazy and didn't leave anything behind.</p>
+            </div>
+        </section>
+
+        <section id="papers">
+            <div class="section-header">
+                <h2 class="section-title">Papers</h2>
+                <a href="#" class="view-all">View all</a>
+            </div>
+
+            <div class="paper-legend">
+                <span><span class="symbol-highlight">*</span> Co-first Author</span>
+                <span><span class="symbol-highlight">†</span> Corresponding Author</span>
+            </div>
+
+            <div class="paper-list">
+                <a href="src/papers/2025JBHI.pdf" class="paper-item">
+                    <span class="paper-year">2025</span>
+                    <div class="paper-details">
+                        <span class="paper-title">BiBLDR: Bidirectional Behavior Learning for Drug Repositioning</span>
+                        <span class="paper-author">
+                            <strong>Renye Zhang</strong>,
+                            Mengyun Yang<span class="symbol-highlight">†</span>,
+                            Qichang Zhao,
+                            Jianxin Wang
+                        </span>
+                        <span class="paper-venue">IEEE Journal of Biomedical and Health Informatics</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+                <a href="#" class="paper-item">
+                    <span class="paper-year">2022</span>
+                    <div class="paper-details">
+                        <span class="paper-title">Artificial neural networks for finger vein recognition: a survey</span>
+                        <span class="paper-author">
+                            Yimin Yin<span class="symbol-highlight">*</span>,
+                            <strong>Renye Zhang</strong><span class="symbol-highlight">*</span>,
+                            Pengfei Liu,
+                            Wanxia Deng,
+                            Dayu Hu,
+                            Siliang He,
+                            Chen Li,
+                            Jinghua Zhang<span class="symbol-highlight">†</span>
+                        </span>
+                        <span class="paper-venue">Engineering Applications of Artificial Intelligence</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+                <a href="#" class="paper-item">
+                    <span class="paper-year">2025</span>
+                    <div class="paper-details">
+                        <span class="paper-title">Partitioned Memory Storage Inspired Few-Shot Class-Incremental learning</span>
+                        <span class="paper-author">
+                            <strong>Renye Zhang</strong>,
+                            Yimin Yin,
+                            Jinghua Zhang<span class="symbol-highlight">†</span>
+                        </span>
+                        <span class="paper-venue">Engineering Applications of Artificial Intelligence (Under review)</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+                <a href="#" class="paper-item">
+                    <span class="paper-year">2025</span>
+                    <div class="paper-details">
+                        <span class="paper-title">A Novel Sample Selection for Deep Learning Model in Computational Drug Repositioning</span>
+                        <span class="paper-author">
+                            Jiajun Chen<span class="symbol-highlight">*</span>,
+                            <strong>Renye Zhang</strong><span class="symbol-highlight">*</span>,
+                            Bin Yang,
+                            Mengyun Yang<span class="symbol-highlight">†</span>
+                        </span>
+                        <span class="paper-venue">ISBRA 2025 (CCF C)</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+                <a href="#" class="paper-item">
+                    <span class="paper-year">2025</span>
+                    <div class="paper-details">
+                        <span class="paper-title">Deep learning for iris recognition: a review</span>
+                        <span class="paper-author">
+                            Yimin Yin<span class="symbol-highlight">*</span>,
+                            Siliang He<span class="symbol-highlight">*</span>,
+                            <strong>Renye Zhang</strong>,
+                            Hongli Chang,
+                            Jinghua Zhang<span class="symbol-highlight">†</span>
+                        </span>
+                        <span class="paper-venue">Neural Computing and Applications</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+                <a href="#" class="paper-item">
+                    <span class="paper-year">2024</span>
+                    <div class="paper-details">
+                        <span class="paper-title">Classification of pothole pavement based on pseudo-sample generation augmentation</span>
+                        <span class="paper-author">
+                            <strong>Renye Zhang</strong>,
+                            Huihan Wang,
+                            Sihang Xu,
+                            Bin Yang,
+                            Mengyun Yang<span class="symbol-highlight">†</span>
+                        </span>
+                        <span class="paper-venue">ISCTech 2024</span>
+                    </div>
+                    <span class="paper-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-header">
+                <h2 class="section-title">Projects</h2>
+                <a href="#" class="view-all">View all</a>
+            </div>
+
+            <div class="project-grid">
+                <a href="https://renyezhang.github.io/toppaper/" class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">TopPaper</h3>
+                        <span class="project-icon">↗</span>
+                    </div>
+                    <p class="project-desc">Rapidly retrieve papers and codes at top AI conferences</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Web crawler</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="awards">
+            <div class="section-header">
+                <h2 class="section-title">Awards</h2>
+            </div>
+            <div class="post-list">
+
+                <div class="post-item">
+                    <span class="post-date">2025</span>
+                    <span class="post-title-text">湖南省优秀本科毕业生</span>
+                </div>
+
+                <div class="post-item">
+                    <span class="post-date">2024</span>
+                    <span class="post-title-text">湖南省“芙蓉学子——学术科研奖（5000元）”</span>
+                </div>
+
+                <div class="post-item">
+                    <span class="post-date">2024</span>
+                    <span class="post-title-text">全国大学生数学竞赛二等奖</span>
+                </div>
+
+                <div class="post-item">
+                    <span class="post-date">2023</span>
+                    <span class="post-title-text">全国大学生数学建模竞赛湖南省二等奖</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="novels">
+            <div class="section-header">
+                <h2 class="section-title">Novels</h2>
+                <a href="#" class="view-all">View all</a>
+            </div>
+            <div class="post-list">
+                 <a href="https://mp.weixin.qq.com/s/5yKwmi_XH6ZaVMb9WxnPyw" class="post-item">
+                    <span class="post-date status-completed">短篇|科幻</span>
+                    <span class="post-title-text">一位行星建造专员的自我修养</span>
+                    <img src="src/img/wechat.png" alt="WeChat" class="novel-wechat-logo">
+                </a>
+                <a href="https://mp.weixin.qq.com/s/OxoynStMvK9mJMuQgG4HuA" class="post-item">
+                    <span class="post-date status-completed">短篇|科幻</span>
+                    <span class="post-title-text">捕鲸人</span>
+                    <img src="src/img/wechat.png" alt="WeChat" class="novel-wechat-logo">
+                </a>
+                <a href="https://mp.weixin.qq.com/s/xxLiKy95u8Q5kDL1TZ-b9A" class="post-item">
+                    <span class="post-date status-completed">短篇|科幻</span>
+                    <span class="post-title-text">收藏云朵</span>
+                    <img src="src/img/wechat.png" alt="WeChat" class="novel-wechat-logo">
+                </a>
+                <a href="https://mp.weixin.qq.com/s/eZefcX_6F0FPaBf_oagHiQ" class="post-item">
+                    <span class="post-date status-completed">短篇|现实</span>
+                    <span class="post-title-text">母亲的拼图</span>
+                    <img src="src/img/wechat.png" alt="WeChat" class="novel-wechat-logo">
+                </a>
+            </div>
+        </section>
+
+        <section id="posts">
+            <div class="section-header">
+                <h2 class="section-title">Blog</h2>
+                <a href="#" class="view-all">View all</a>
+            </div>
+            <div class="post-list">
+                <a href="#" class="post-item">
+                    <span class="post-date">Jan 12, 2026</span>
+                    <span class="post-title-text">神经网络优化算法背后的数学原理</span>
+                    <span class="post-arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="education-section">
+            <h2 class="edu-section-title">Education</h2>
+            <div class="edu-list">
+                <div class="edu-card">
+                    <div class="edu-content">
+                        <span class="edu-school">湖南第一师范学院</span>
+                        <span class="edu-degree">计算机学院 & 计算机科学与技术</span>
+                        <span class="edu-date">August 2021 - June 2025</span>
+                    </div>
+                    <img src="src/img/HNFNU_logo.png"
+                         class="edu-bg-logo" style="opacity: 0.5;">
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
