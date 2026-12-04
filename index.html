@@ -239,15 +239,10 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
 
 /* ---------- Education ---------- */
 .edu { display: grid; grid-template-columns: 72px 1fr; gap: 24px; align-items: center; }
-.seal {
-  width: 72px; height: 72px; background: var(--ink-2);
-  -webkit-mask: url(src/img/HNFNU_logo.png) center / contain no-repeat;
-          mask: url(src/img/HNFNU_logo.png) center / contain no-repeat;
-}
 .edu + .edu { margin-top: 32px; }
 .edu-logo { width: 72px; height: 72px; object-fit: contain; }
-:root[data-theme="dark"] .edu-logo.gbu { filter: brightness(2.2); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .edu-logo.gbu { filter: brightness(2.2); } }
+:root[data-theme="dark"] .edu-logo.lift { filter: brightness(2.2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .edu-logo.lift { filter: brightness(2.2); } }
 .edu h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
 .edu h3 .zh { color: var(--ink-3); font-size: 15px; font-weight: 400; margin-left: 10px; }
 .edu p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
@@ -271,8 +266,7 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
 }
 @media (max-width: 520px) {
   .edu { grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
-  .edu-logo, .seal { width: 52px; height: 52px; }
-  .edu h3 .zh { display: block; margin: 2px 0 0; }
+  .edu-logo,   .edu h3 .zh { display: block; margin: 2px 0 0; }
   .wrap { padding: 0 22px; }
   .row { grid-template-columns: 56px 1fr; }
   .row .side, .row .arrow { display: none; }
@@ -311,9 +305,8 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           I received my B.Eng. in Computer Science and Technology from
           <a class="link" target="_blank" rel="noopener" href="https://www.hnfnu.edu.cn/">Hunan First Normal University</a>,
           where I was jointly supervised by
-          <a class="link" target="_blank" rel="noopener" href="https://zhang-jinghua.github.io/">Dr. Jinghua Zhang</a> (National University of Defense Technology) and
-          <a class="link" target="_blank" rel="noopener" href="https://slx.hnfnu.edu.cn/info/1395/9090.htm">Dr. Yimin Yin</a>.
-          My mathematical modeling work and undergraduate thesis were supervised by
+          <a class="link" target="_blank" rel="noopener" href="https://zhang-jinghua.github.io/">Dr. Jinghua Zhang</a> (National University of Defense Technology),
+          <a class="link" target="_blank" rel="noopener" href="https://slx.hnfnu.edu.cn/info/1395/9090.htm">Dr. Yimin Yin</a>, and
           <a class="link" target="_blank" rel="noopener" href="http://www.yangmylab.cn/">Prof. Mengyun Yang</a>.
           My research focuses on <strong>causal inference</strong> and
           <strong>causality-driven AI models for the life sciences</strong>.
@@ -475,7 +468,7 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           </div>
         </div>
         <div class="edu">
-          <img class="edu-logo gbu" src="src/img/GBU_logo.png" alt="Great Bay University logo">
+          <img class="edu-logo lift" src="src/img/GBU_logo.png" alt="Great Bay University logo">
           <div>
             <h3>Great Bay University<span class="zh">大湾区大学</span></h3>
             <p>Master's student in Computer Science and Technology · Joint program with SUSTech</p>
@@ -483,7 +476,7 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           </div>
         </div>
         <div class="edu">
-          <div class="seal" role="img" aria-label="Hunan First Normal University emblem"></div>
+          <img class="edu-logo lift" src="src/img/HNFNU_logo.png" alt="Hunan First Normal University emblem">
           <div>
             <h3>Hunan First Normal University<span class="zh">湖南第一师范学院</span></h3>
             <p>B.Eng. in Computer Science and Technology · School of Computer Science</p>
