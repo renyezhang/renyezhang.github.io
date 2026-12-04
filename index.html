@@ -244,6 +244,10 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
   -webkit-mask: url(src/img/HNFNU_logo.png) center / contain no-repeat;
           mask: url(src/img/HNFNU_logo.png) center / contain no-repeat;
 }
+.edu + .edu { margin-top: 32px; }
+.edu-logo { width: 72px; height: 72px; object-fit: contain; }
+:root[data-theme="dark"] .edu-logo.gbu { filter: brightness(2.2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .edu-logo.gbu { filter: brightness(2.2); } }
 .edu h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
 .edu h3 .zh { color: var(--ink-3); font-size: 15px; font-weight: 400; margin-left: 10px; }
 .edu p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
@@ -266,6 +270,9 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
   section.block { padding: 48px 0 56px; }
 }
 @media (max-width: 520px) {
+  .edu { grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
+  .edu-logo, .seal { width: 52px; height: 52px; }
+  .edu h3 .zh { display: block; margin: 2px 0 0; }
   .wrap { padding: 0 22px; }
   .row { grid-template-columns: 56px 1fr; }
   .row .side, .row .arrow { display: none; }
@@ -459,6 +466,22 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
     <div class="wrap">
       <div class="label"><h2>Education</h2></div>
       <div class="reveal">
+        <div class="edu">
+          <img class="edu-logo" src="src/img/SUSTech_logo.png" alt="Southern University of Science and Technology emblem">
+          <div>
+            <h3>Southern University of Science and Technology<span class="zh">南方科技大学</span></h3>
+            <p>Master's student in Computer Science and Technology · Joint program with Great Bay University</p>
+            <div class="dates">Sep 2026 — Present</div>
+          </div>
+        </div>
+        <div class="edu">
+          <img class="edu-logo gbu" src="src/img/GBU_logo.png" alt="Great Bay University logo">
+          <div>
+            <h3>Great Bay University<span class="zh">大湾区大学</span></h3>
+            <p>Master's student in Computer Science and Technology · Joint program with SUSTech</p>
+            <div class="dates">Apr 2026 — Present</div>
+          </div>
+        </div>
         <div class="edu">
           <div class="seal" role="img" aria-label="Hunan First Normal University emblem"></div>
           <div>
