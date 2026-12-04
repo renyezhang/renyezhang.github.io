@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renye Zhang · 张任也</title>
-<meta name="description" content="Renye Zhang (张任也) — deep learning, computer vision and bioinformatics. Also writes science fiction.">
+<meta name="description" content="Renye Zhang (张任也) — causal inference and causality-driven AI for the life sciences. Also writes science fiction.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f1f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23ffffff' text-anchor='middle'%3ERZ%3C/text%3E%3C/svg%3E">
@@ -191,14 +191,6 @@ section.block .wrap { display: grid; grid-template-columns: var(--gutter) 1fr; g
 .note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin: 0 0 28px; display: flex; gap: 20px; flex-wrap: wrap; }
 .note b { color: var(--accent); font-weight: 600; }
 
-/* ---------- Research interests ---------- */
-.interests { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); margin: 0; padding: 0; list-style: none; }
-.interests li { padding: 20px 20px 4px 0; }
-.interests li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
-.interests .n { font-family: var(--sans); font-size: 11.5px; color: var(--accent); letter-spacing: .1em; }
-.interests h3 { font-size: 22px; font-weight: 450; margin: 6px 0 6px; letter-spacing: -.01em; }
-.interests p { font-size: 15.5px; color: var(--ink-3); margin: 0; line-height: 1.5; }
-
 /* ---------- Publications ---------- */
 .year-group { display: grid; grid-template-columns: 64px 1fr; gap: 0 20px; }
 .year-group + .year-group { margin-top: 12px; }
@@ -305,9 +297,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   section.block { padding: 48px 0 56px; }
   section.block .wrap { grid-template-columns: 1fr; gap: 28px; }
   .label h2 { position: static; }
-  .interests { grid-template-columns: 1fr; }
-  .interests li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-  .interests li { padding-bottom: 16px; }
   .stories { grid-template-columns: 1fr; }
   footer .meta { text-align: left; }
 }
@@ -327,7 +316,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <div class="wrap">
     <a href="#top" class="mark">Renye Zhang</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#fiction">Fiction</a>
@@ -349,8 +337,9 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
         <p class="eyebrow">Computer Science · Jiangxi, China</p>
         <h1>Renye Zhang</h1>
         <p class="lede">
-          I work on <strong>deep learning</strong>, <strong>computer vision</strong> and
-          <strong>bioinformatics</strong> — and, on the side, I write science fiction.
+          My research focuses on <strong>causal inference</strong> and
+          <strong>causality-driven AI models for the life sciences</strong> —
+          and, on the side, I write science fiction.
         </p>
         <p class="more">
           I received my B.Eng. in Computer Science and Technology from
@@ -386,36 +375,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
     </div>
   </section>
 
-  <!-- ================= Research ================= -->
-  <section class="block" id="research">
-    <div class="wrap">
-      <div class="label"><h2><small>01</small>Research</h2></div>
-      <div class="reveal">
-        <ul class="interests">
-          <li>
-            <span class="n">I</span>
-            <h3>Bioinformatics</h3>
-            <p>Computational drug repositioning and drug–disease association learning.</p>
-          </li>
-          <li>
-            <span class="n">II</span>
-            <h3>Computer Vision</h3>
-            <p>Biometric recognition — finger vein and iris — and visual classification.</p>
-          </li>
-          <li>
-            <span class="n">III</span>
-            <h3>Continual Learning</h3>
-            <p>Few-shot class-incremental learning and memory-inspired model design.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= Publications ================= -->
   <section class="block" id="publications">
     <div class="wrap">
-      <div class="label"><h2><small>02</small>Publications</h2></div>
+      <div class="label"><h2><small>01</small>Publications</h2></div>
       <div class="reveal">
         <p class="note"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding author</span></p>
 
@@ -473,7 +436,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Projects ================= -->
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="label"><h2><small>03</small>Projects</h2></div>
+      <div class="label"><h2><small>02</small>Projects</h2></div>
       <div class="reveal">
         <a class="project" href="https://renyezhang.github.io/toppaper/">
           <h3>TopPaper</h3>
@@ -488,7 +451,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Fiction ================= -->
   <section class="block" id="fiction">
     <div class="wrap">
-      <div class="label"><h2><small>04</small>Fiction<span class="zh">小说</span></h2></div>
+      <div class="label"><h2><small>03</small>Fiction<span class="zh">小说</span></h2></div>
       <div class="reveal">
         <p class="fiction-intro">Short stories, mostly science fiction, published on my WeChat official account.</p>
         <div class="stories">
@@ -520,7 +483,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Writing ================= -->
   <section class="block" id="writing">
     <div class="wrap">
-      <div class="label"><h2><small>05</small>Notes<span class="zh">随笔</span></h2></div>
+      <div class="label"><h2><small>04</small>Notes<span class="zh">随笔</span></h2></div>
       <div class="reveal">
         <ul class="rows">
           <li>
@@ -538,7 +501,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Awards ================= -->
   <section class="block" id="awards">
     <div class="wrap">
-      <div class="label"><h2><small>06</small>Honors<span class="zh">荣誉</span></h2></div>
+      <div class="label"><h2><small>05</small>Honors<span class="zh">荣誉</span></h2></div>
       <div class="reveal">
         <ul class="rows">
           <li class="row"><span class="when">2025</span><span class="what">湖南省优秀本科毕业生</span><span class="side">Provincial</span></li>
@@ -553,7 +516,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Education ================= -->
   <section class="block" id="education">
     <div class="wrap">
-      <div class="label"><h2><small>07</small>Education</h2></div>
+      <div class="label"><h2><small>06</small>Education</h2></div>
       <div class="reveal">
         <div class="edu">
           <div class="seal" role="img" aria-label="Hunan First Normal University emblem"></div>
