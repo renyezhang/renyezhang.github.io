@@ -135,21 +135,20 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 96px 0 88px; }
-.hero .wrap { display: grid; grid-template-columns: 1fr 168px; gap: 72px; align-items: end; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 168px; gap: 72px; align-items: center; }
 .eyebrow {
   font-family: var(--sans); font-size: 12px; font-weight: 500;
   letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
   margin: 0 0 22px;
 }
 .hero h1 {
-  font-size: clamp(48px, 7.4vw, 84px);
-  font-weight: 380; line-height: .98; letter-spacing: -.035em;
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 450; line-height: 1.05; letter-spacing: -.025em;
   margin: 0 0 30px;
 }
-.hero h1 em { font-style: italic; font-weight: 300; }
 .hero h1 .zh {
   display: block; margin-top: 14px;
-  font-size: .32em; letter-spacing: .28em; font-weight: 400; color: var(--ink-3);
+  font-size: .4em; letter-spacing: .28em; font-weight: 400; color: var(--ink-3);
 }
 .lede { font-size: 21px; line-height: 1.55; color: var(--ink-2); max-width: 36em; margin: 0 0 18px; }
 .lede strong { color: var(--ink); font-weight: 500; }
@@ -171,10 +170,6 @@ img { display: block; max-width: 100%; }
   width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%;
   border-radius: 4px; mix-blend-mode: var(--photo-blend);
   filter: saturate(.9) contrast(1.02);
-}
-.portrait figcaption {
-  font-family: var(--sans); font-size: 11.5px; color: var(--ink-3);
-  letter-spacing: .06em; margin-top: 12px; display: flex; justify-content: space-between;
 }
 
 /* ---------- Sections ---------- */
@@ -306,8 +301,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   .hero { padding: 56px 0 64px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
   .portrait { order: -1; width: 96px; }
-  .portrait figcaption { display: none; }
-  .portrait img { aspect-ratio: 1; border-radius: 50%; }
+    .portrait img { aspect-ratio: 1; border-radius: 50%; }
   section.block { padding: 48px 0 56px; }
   section.block .wrap { grid-template-columns: 1fr; gap: 28px; }
   .label h2 { position: static; }
@@ -353,7 +347,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">Computer Science · Jiangxi, China</p>
-        <h1>Renye <em>Zhang</em><span class="zh">张任也</span></h1>
+        <h1>Renye Zhang<span class="zh">张任也</span></h1>
         <p class="lede">
           I work on <strong>deep learning</strong>, <strong>computer vision</strong> and
           <strong>bioinformatics</strong> — and, on the side, I write science fiction.
@@ -388,7 +382,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
       </div>
       <figure class="portrait reveal" style="margin:0">
         <img src="src/img/face.jpg" alt="Portrait of Renye Zhang" width="1093" height="943">
-        <figcaption><span>RENYE ZHANG</span><span>2025</span></figcaption>
       </figure>
     </div>
   </section>
