@@ -128,11 +128,6 @@ img { display: block; max-width: 100%; }
 /* ---------- Hero ---------- */
 .hero { padding: 96px 0 88px; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 168px; gap: 72px; align-items: center; }
-.eyebrow {
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
-  margin: 0 0 22px;
-}
 .hero h1 {
   font-size: clamp(34px, 4.6vw, 46px);
   font-weight: 650; line-height: 1.1; letter-spacing: -.035em;
@@ -192,7 +187,7 @@ section.block { border-top: 1px solid var(--rule); padding: 56px 0 60px; scroll-
 .authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 sup.m { color: var(--accent); font-family: var(--sans); font-size: 11px; font-weight: 600; margin-left: 1px; }
 .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; }
-.venue i { color: var(--ink-2); }
+.venue i, .venue span:not(.tag) { color: var(--ink-2); }
 .tag {
   font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .04em;
   padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-3);
@@ -289,7 +284,6 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
   <section class="hero">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Computer Science · Jiangxi, China</p>
         <h1>Renye Zhang</h1>
         <p class="lede">
           My research focuses on <strong>causal inference</strong> and
@@ -345,6 +339,11 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
               <div class="venue"><i>IEEE Journal of Biomedical and Health Informatics</i> <span class="tag">JBHI</span> <a class="tag solid" href="src/papers/2025JBHI.pdf" target="_blank" rel="noopener">PDF</a></div>
             </li>
             <li class="pub">
+              <h3><a href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">Artificial Neural Networks for Finger Vein Recognition: A Survey</a></h3>
+              <p class="authors">Yimin Yin<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Pengfei Liu, Wanxia Deng, Dayu Hu, Siliang He, Chen Li, Jinghua Zhang<sup class="m">†</sup></p>
+              <div class="venue"><span><i>Engineering Applications of Artificial Intelligence</i>, vol. 150</span> <span class="tag">EAAI</span> <a class="tag" href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">DOI</a> <a class="tag" href="https://arxiv.org/abs/2208.13341" target="_blank" rel="noopener">arXiv</a></div>
+            </li>
+            <li class="pub">
               <h3>Deep learning for iris recognition: a review</h3>
               <p class="authors">Yimin Yin<sup class="m">*</sup>, Siliang He<sup class="m">*</sup>, <span class="me">Renye Zhang</span>, Hongli Chang, Jinghua Zhang<sup class="m">†</sup></p>
               <div class="venue"><i>Neural Computing and Applications</i></div>
@@ -372,9 +371,9 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <div class="year">2022</div>
           <ul class="pubs">
             <li class="pub">
-              <h3>Artificial Neural Networks for Finger Vein Recognition: A Survey</h3>
-              <p class="authors">Yimin Yin<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Pengfei Liu, Wanxia Deng, Dayu Hu, Siliang He, Chen Li, Jinghua Zhang<sup class="m">†</sup></p>
-              <div class="venue"><i>Engineering Applications of Artificial Intelligence</i> <span class="tag">EAAI</span></div>
+              <h3><a href="https://arxiv.org/abs/2207.02148" target="_blank" rel="noopener">Deep Learning for Finger Vein Recognition: A Brief Survey of Recent Trend</a></h3>
+              <p class="authors"><span class="me">Renye Zhang</span>, Yimin Yin, Wanxia Deng, Chen Li, Jinghua Zhang</p>
+              <div class="venue"><span><i>arXiv preprint</i> arXiv:2207.02148</span> <a class="tag" href="https://arxiv.org/abs/2207.02148" target="_blank" rel="noopener">arXiv</a></div>
             </li>
           </ul>
         </div>
