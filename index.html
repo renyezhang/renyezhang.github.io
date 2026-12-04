@@ -255,12 +255,6 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
 .edu p { margin: 4px 0 0; color: var(--ink-2); font-size: 17px; }
 .edu .dates { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 
-/* ---------- Footer ---------- */
-footer { border-top: 1px solid var(--rule); padding: 56px 0 64px; }
-footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-footer blockquote { margin: 0; font-style: italic; font-size: 22px; color: var(--ink-2); max-width: 28em; line-height: 1.4; }
-footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); text-align: right; }
-
 /* ---------- Reveal ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -276,7 +270,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   .portrait { order: -1; width: 96px; }
     .portrait img { aspect-ratio: 1; border-radius: 50%; }
   section.block { padding: 48px 0 56px; }
-  footer .meta { text-align: left; }
 }
 @media (max-width: 520px) {
   .wrap { padding: 0 22px; }
@@ -474,12 +467,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <blockquote>“Any sufficiently advanced technology is indistinguishable from magic.”</blockquote>
-    <div class="meta">© <span id="yr">2026</span> Renye Zhang<br>Set in Newsreader &amp; Inter</div>
-  </div>
-</footer>
 
 <script>
   // theme toggle
@@ -493,8 +480,6 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
       localStorage.setItem('theme', root.dataset.theme);
     });
   })();
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
 
   // top bar border on scroll
   var bar = document.querySelector('.topbar');
