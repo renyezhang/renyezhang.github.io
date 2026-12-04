@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renye Zhang · 张任也</title>
-<meta name="description" content="Renye Zhang (张任也) — deep learning, computer vision and bioinformatics. Also writes science fiction.">
-<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="description" content="Renye Zhang (张任也) — causal inference and causality-driven AI for the life sciences.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f1f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23f5f2ea' text-anchor='middle'%3ERZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f1f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23ffffff' text-anchor='middle'%3ERZ%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="src/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   /* apply saved theme before first paint */
@@ -39,12 +39,12 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --paper:   #f5f2ea;
-  --paper-2: #ece7dc;
-  --ink:     #1c1a17;
-  --ink-2:   #4a453d;
-  --ink-3:   #857d70;
-  --rule:    #d9d2c3;
+  --paper:   #ffffff;
+  --paper-2: #f7f7f7;
+  --ink:     #1a1a1a;
+  --ink-2:   #464646;
+  --ink-3:   #858585;
+  --rule:    #e6e6e6;
   --accent:  #8c2f1f;
   --accent-soft: rgba(140, 47, 31, .09);
   --photo-blend: multiply;
@@ -52,8 +52,7 @@
   --serif: "Newsreader", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --sans:  "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
 
-  --measure: 980px;
-  --gutter: 200px;
+  --measure: 880px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -174,37 +173,26 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Sections ---------- */
 section.block { border-top: 1px solid var(--rule); padding: 64px 0 72px; scroll-margin-top: 60px; }
-section.block .wrap { display: grid; grid-template-columns: var(--gutter) 1fr; gap: 0 48px; }
-.label { position: relative; }
 .label h2 {
-  position: sticky; top: 92px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
   font-size: 30px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1;
-  margin: 0;
+  margin: 0 0 32px;
 }
 .label h2 small {
-  display: block; margin-bottom: 10px;
-  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  letter-spacing: .12em; color: var(--accent);
 }
-.label h2 .zh { display: block; font-size: 15px; color: var(--ink-3); letter-spacing: .2em; margin-top: 8px; }
+.label h2 .zh { font-size: 16px; color: var(--ink-3); letter-spacing: .2em; }
 
 .note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin: 0 0 28px; display: flex; gap: 20px; flex-wrap: wrap; }
 .note b { color: var(--accent); font-weight: 600; }
 
-/* ---------- Research interests ---------- */
-.interests { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); margin: 0; padding: 0; list-style: none; }
-.interests li { padding: 20px 20px 4px 0; }
-.interests li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
-.interests .n { font-family: var(--sans); font-size: 11.5px; color: var(--accent); letter-spacing: .1em; }
-.interests h3 { font-size: 22px; font-weight: 450; margin: 6px 0 6px; letter-spacing: -.01em; }
-.interests p { font-size: 15.5px; color: var(--ink-3); margin: 0; line-height: 1.5; }
-
 /* ---------- Publications ---------- */
-.year-group { display: grid; grid-template-columns: 64px 1fr; gap: 0 20px; }
-.year-group + .year-group { margin-top: 12px; }
+.year-group + .year-group { margin-top: 20px; }
 .year {
-  font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink-3);
-  font-variant-numeric: tabular-nums; padding-top: 26px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-3);
+  letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  padding-bottom: 6px; border-bottom: 1px solid var(--ink);
 }
 .pubs { list-style: none; margin: 0; padding: 0; }
 .pub { padding: 22px 0; border-bottom: 1px solid var(--rule); }
@@ -255,21 +243,6 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
 .project:hover .go { color: var(--accent); }
 .project .tags { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 8px; }
 
-/* ---------- Fiction ---------- */
-.fiction-intro { color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }
-.stories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-.story {
-  background: var(--paper); padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 22px;
-  min-height: 170px; transition: background-color .25s;
-}
-.story:hover { background: var(--paper-2); }
-.story .genre { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); letter-spacing: .1em; display: flex; justify-content: space-between; }
-.story .genre .no { color: var(--accent); }
-.story h3 { font-size: 25px; font-weight: 500; letter-spacing: .04em; margin: 0; line-height: 1.35; margin-top: auto; }
-.story .read { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; transition: color .2s; }
-.story .read img { width: 14px; height: 14px; opacity: .75; }
-.story:hover .read { color: var(--accent); }
-
 /* ---------- Education ---------- */
 .edu { display: grid; grid-template-columns: 72px 1fr; gap: 24px; align-items: center; }
 .seal {
@@ -303,18 +276,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   .portrait { order: -1; width: 96px; }
     .portrait img { aspect-ratio: 1; border-radius: 50%; }
   section.block { padding: 48px 0 56px; }
-  section.block .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .label h2 { position: static; }
-  .interests { grid-template-columns: 1fr; }
-  .interests li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-  .interests li { padding-bottom: 16px; }
-  .stories { grid-template-columns: 1fr; }
   footer .meta { text-align: left; }
 }
 @media (max-width: 520px) {
   .wrap { padding: 0 22px; }
-  .year-group { grid-template-columns: 1fr; }
-  .year { padding-top: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; color: var(--accent); }
   .row { grid-template-columns: 56px 1fr; }
   .row .side, .row .arrow { display: none; }
   .lede { font-size: 19px; }
@@ -325,12 +290,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
 
 <header class="topbar" id="top">
   <div class="wrap">
-    <a href="#top" class="mark">Renye Zhang<span>张任也</span></a>
+    <a href="#top" class="mark">Renye Zhang</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
-      <a href="#fiction">Fiction</a>
       <a href="#awards">Awards</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -347,10 +310,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">Computer Science · Jiangxi, China</p>
-        <h1>Renye Zhang<span class="zh">张任也</span></h1>
+        <h1>Renye Zhang</h1>
         <p class="lede">
-          I work on <strong>deep learning</strong>, <strong>computer vision</strong> and
-          <strong>bioinformatics</strong> — and, on the side, I write science fiction.
+          My research focuses on <strong>causal inference</strong> and
+          <strong>causality-driven AI models for the life sciences</strong>.
         </p>
         <p class="more">
           I received my B.Eng. in Computer Science and Technology from
@@ -386,36 +349,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
     </div>
   </section>
 
-  <!-- ================= Research ================= -->
-  <section class="block" id="research">
-    <div class="wrap">
-      <div class="label"><h2><small>01</small>Research</h2></div>
-      <div class="reveal">
-        <ul class="interests">
-          <li>
-            <span class="n">I</span>
-            <h3>Bioinformatics</h3>
-            <p>Computational drug repositioning and drug–disease association learning.</p>
-          </li>
-          <li>
-            <span class="n">II</span>
-            <h3>Computer Vision</h3>
-            <p>Biometric recognition — finger vein and iris — and visual classification.</p>
-          </li>
-          <li>
-            <span class="n">III</span>
-            <h3>Continual Learning</h3>
-            <p>Few-shot class-incremental learning and memory-inspired model design.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= Publications ================= -->
   <section class="block" id="publications">
     <div class="wrap">
-      <div class="label"><h2><small>02</small>Publications</h2></div>
+      <div class="label"><h2><small>01</small>Publications</h2></div>
       <div class="reveal">
         <p class="note"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding author</span></p>
 
@@ -473,7 +410,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Projects ================= -->
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="label"><h2><small>03</small>Projects</h2></div>
+      <div class="label"><h2><small>02</small>Projects</h2></div>
       <div class="reveal">
         <a class="project" href="https://renyezhang.github.io/toppaper/">
           <h3>TopPaper</h3>
@@ -485,42 +422,10 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
     </div>
   </section>
 
-  <!-- ================= Fiction ================= -->
-  <section class="block" id="fiction">
-    <div class="wrap">
-      <div class="label"><h2><small>04</small>Fiction<span class="zh">小说</span></h2></div>
-      <div class="reveal">
-        <p class="fiction-intro">Short stories, mostly science fiction, published on my WeChat official account.</p>
-        <div class="stories">
-          <a class="story" href="https://mp.weixin.qq.com/s/5yKwmi_XH6ZaVMb9WxnPyw" target="_blank" rel="noopener">
-            <div class="genre"><span>短篇 · 科幻</span><span class="no">No. 01</span></div>
-            <h3>一位行星建造专员的自我修养</h3>
-            <span class="read"><img src="src/img/wechat.png" alt="">阅读全文 →</span>
-          </a>
-          <a class="story" href="https://mp.weixin.qq.com/s/OxoynStMvK9mJMuQgG4HuA" target="_blank" rel="noopener">
-            <div class="genre"><span>短篇 · 科幻</span><span class="no">No. 02</span></div>
-            <h3>捕鲸人</h3>
-            <span class="read"><img src="src/img/wechat.png" alt="">阅读全文 →</span>
-          </a>
-          <a class="story" href="https://mp.weixin.qq.com/s/xxLiKy95u8Q5kDL1TZ-b9A" target="_blank" rel="noopener">
-            <div class="genre"><span>短篇 · 科幻</span><span class="no">No. 03</span></div>
-            <h3>收藏云朵</h3>
-            <span class="read"><img src="src/img/wechat.png" alt="">阅读全文 →</span>
-          </a>
-          <a class="story" href="https://mp.weixin.qq.com/s/eZefcX_6F0FPaBf_oagHiQ" target="_blank" rel="noopener">
-            <div class="genre"><span>短篇 · 现实</span><span class="no">No. 04</span></div>
-            <h3>母亲的拼图</h3>
-            <span class="read"><img src="src/img/wechat.png" alt="">阅读全文 →</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= Writing ================= -->
   <section class="block" id="writing">
     <div class="wrap">
-      <div class="label"><h2><small>05</small>Notes<span class="zh">随笔</span></h2></div>
+      <div class="label"><h2><small>03</small>Notes<span class="zh">随笔</span></h2></div>
       <div class="reveal">
         <ul class="rows">
           <li>
@@ -538,7 +443,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Awards ================= -->
   <section class="block" id="awards">
     <div class="wrap">
-      <div class="label"><h2><small>06</small>Honors<span class="zh">荣誉</span></h2></div>
+      <div class="label"><h2><small>04</small>Honors<span class="zh">荣誉</span></h2></div>
       <div class="reveal">
         <ul class="rows">
           <li class="row"><span class="when">2025</span><span class="what">湖南省优秀本科毕业生</span><span class="side">Provincial</span></li>
@@ -553,7 +458,7 @@ footer .meta { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3);
   <!-- ================= Education ================= -->
   <section class="block" id="education">
     <div class="wrap">
-      <div class="label"><h2><small>07</small>Education</h2></div>
+      <div class="label"><h2><small>05</small>Education</h2></div>
       <div class="reveal">
         <div class="edu">
           <div class="seal" role="img" aria-label="Hunan First Normal University emblem"></div>
