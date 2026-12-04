@@ -183,11 +183,11 @@ section.block { border-top: 1px solid var(--rule); padding: 56px 0 60px; scroll-
 .pub h3 { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.012em; margin: 0 0 8px; }
 .pub h3 a { transition: color .2s; }
 .pub h3 a:hover { color: var(--accent); }
-.authors { font-size: 14.5px; color: var(--ink-2); margin: 0 0 6px; line-height: 1.5; }
+.authors { font-size: 14.5px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; }
 .authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 sup.m { color: var(--accent); font-family: var(--sans); font-size: 11px; font-weight: 600; margin-left: 1px; }
 .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; }
-.venue i, .venue span:not(.tag) { color: var(--ink-2); }
+.venue i { color: var(--ink-2); }
 .tag {
   font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .04em;
   padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-3);
@@ -335,23 +335,23 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <ul class="pubs">
             <li class="pub">
               <h3><a href="src/papers/2025JBHI.pdf" target="_blank" rel="noopener">BiBLDR: Bidirectional Behavior Learning for Drug Repositioning</a></h3>
-              <p class="authors"><span class="me">Renye Zhang</span>, Mengyun Yang<sup class="m">†</sup>, Qichang Zhao, Jianxin Wang</p>
               <div class="venue"><i>IEEE Journal of Biomedical and Health Informatics</i> <span class="tag">JBHI</span> <a class="tag solid" href="src/papers/2025JBHI.pdf" target="_blank" rel="noopener">PDF</a></div>
+              <p class="authors"><span class="me">Renye Zhang</span>, Mengyun Yang<sup class="m">†</sup>, Qichang Zhao, Jianxin Wang</p>
             </li>
             <li class="pub">
               <h3><a href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">Artificial Neural Networks for Finger Vein Recognition: A Survey</a></h3>
+              <div class="venue"><i>Engineering Applications of Artificial Intelligence</i> <span class="tag">EAAI</span> <a class="tag" href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">DOI</a> <a class="tag" href="https://arxiv.org/abs/2208.13341" target="_blank" rel="noopener">arXiv</a></div>
               <p class="authors">Yimin Yin<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Pengfei Liu, Wanxia Deng, Dayu Hu, Siliang He, Chen Li, Jinghua Zhang<sup class="m">†</sup></p>
-              <div class="venue"><span><i>Engineering Applications of Artificial Intelligence</i>, vol. 150</span> <span class="tag">EAAI</span> <a class="tag" href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">DOI</a> <a class="tag" href="https://arxiv.org/abs/2208.13341" target="_blank" rel="noopener">arXiv</a></div>
             </li>
             <li class="pub">
               <h3>Deep learning for iris recognition: a review</h3>
-              <p class="authors">Yimin Yin<sup class="m">*</sup>, Siliang He<sup class="m">*</sup>, <span class="me">Renye Zhang</span>, Hongli Chang, Jinghua Zhang<sup class="m">†</sup></p>
               <div class="venue"><i>Neural Computing and Applications</i></div>
+              <p class="authors">Yimin Yin<sup class="m">*</sup>, Siliang He<sup class="m">*</sup>, <span class="me">Renye Zhang</span>, Hongli Chang, Jinghua Zhang<sup class="m">†</sup></p>
             </li>
             <li class="pub">
               <h3>A Novel Sample Selection for Deep Learning Model in Computational Drug Repositioning</h3>
-              <p class="authors">Jiajun Chen<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Bin Yang, Mengyun Yang<sup class="m">†</sup></p>
               <div class="venue"><i>International Symposium on Bioinformatics Research and Applications</i> <span class="tag">ISBRA 2025</span> <span class="tag">CCF-C</span></div>
+              <p class="authors">Jiajun Chen<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Bin Yang, Mengyun Yang<sup class="m">†</sup></p>
             </li>
           </ul>
         </div>
@@ -361,8 +361,8 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <ul class="pubs">
             <li class="pub">
               <h3>Classification of Pothole Pavement Based on Pseudo-Sample Generation Augmentation</h3>
-              <p class="authors"><span class="me">Renye Zhang</span>, Huihan Wang, Sihang Xu, Bin Yang, Mengyun Yang<sup class="m">†</sup></p>
               <div class="venue"><i>International Symposium on Computer Technology and Information Science</i> <span class="tag">ISCTech 2024</span></div>
+              <p class="authors"><span class="me">Renye Zhang</span>, Huihan Wang, Sihang Xu, Bin Yang, Mengyun Yang<sup class="m">†</sup></p>
             </li>
           </ul>
         </div>
@@ -372,8 +372,8 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <ul class="pubs">
             <li class="pub">
               <h3><a href="https://arxiv.org/abs/2207.02148" target="_blank" rel="noopener">Deep Learning for Finger Vein Recognition: A Brief Survey of Recent Trend</a></h3>
+              <div class="venue"><i>International Symposium on Image Computing and Digital Medicine</i> <span class="tag">ISICDM</span></div>
               <p class="authors"><span class="me">Renye Zhang</span>, Yimin Yin, Wanxia Deng, Chen Li, Jinghua Zhang</p>
-              <div class="venue"><span><i>arXiv preprint</i> arXiv:2207.02148</span> <a class="tag" href="https://arxiv.org/abs/2207.02148" target="_blank" rel="noopener">arXiv</a></div>
             </li>
           </ul>
         </div>
