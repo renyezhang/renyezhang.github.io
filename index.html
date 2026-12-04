@@ -181,11 +181,18 @@ section.block { border-top: 1px solid var(--rule); padding: 56px 0 60px; scroll-
 .pub { padding: 22px 0; border-bottom: 1px solid var(--rule); }
 .year-group:last-child .pub:last-child { border-bottom: 0; }
 .pub h3 { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.012em; margin: 0 0 8px; }
-.pub h3 a { transition: color .2s; }
-.pub h3 a:hover { color: var(--accent); }
 .authors { font-size: 14.5px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; }
 .authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 sup.m { color: var(--accent); font-family: var(--sans); font-size: 11px; font-weight: 600; margin-left: 1px; }
+.pub-links { margin-top: 12px; display: flex; gap: 10px; }
+.pdf-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 16px; border: 1px solid var(--rule); border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.pdf-btn svg { width: 15px; height: 15px; }
+.pdf-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14.5px; }
 .venue i { color: var(--ink-2); }
 .ccf {
@@ -340,9 +347,10 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <div class="year">2026</div>
           <ul class="pubs">
             <li class="pub">
-              <h3><a href="https://doi.org/10.1007/s13735-026-00409-8" target="_blank" rel="noopener">Optimising Few-Shot Class-Incremental Learning for Fine-Grained Visual Recognition</a></h3>
+              <h3>Optimising Few-Shot Class-Incremental Learning for Fine-Grained Visual Recognition</h3>
               <div class="venue"><i>International Journal of Multimedia Information Retrieval</i></div>
               <p class="authors">Yimin Yin, Haoling Liu, Sihang Xu, <span class="me">Renye Zhang</span>, Jinghua Zhang</p>
+              <div class="pub-links"><a class="pdf-btn" href="https://link.springer.com/article/10.1007/s13735-026-00409-8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>PDF</a></div>
             </li>
           </ul>
         </div>
@@ -351,12 +359,13 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <div class="year">2025</div>
           <ul class="pubs">
             <li class="pub">
-              <h3><a href="src/papers/2025JBHI.pdf" target="_blank" rel="noopener">BiBLDR: Bidirectional Behavior Learning for Drug Repositioning</a></h3>
+              <h3>BiBLDR: Bidirectional Behavior Learning for Drug Repositioning</h3>
               <div class="venue"><i>IEEE Journal of Biomedical and Health Informatics</i> <span class="ccf">CCF C</span> <span class="ccf jcr">JCR Q1</span></div>
               <p class="authors"><span class="me">Renye Zhang</span>, Mengyun Yang<sup class="m">†</sup>, Qichang Zhao, Jianxin Wang</p>
+              <div class="pub-links"><a class="pdf-btn" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11229832" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>PDF</a></div>
             </li>
             <li class="pub">
-              <h3><a href="https://doi.org/10.1016/j.engappai.2025.110586" target="_blank" rel="noopener">Artificial Neural Networks for Finger Vein Recognition: A Survey</a></h3>
+              <h3>Artificial Neural Networks for Finger Vein Recognition: A Survey</h3>
               <div class="venue"><i>Engineering Applications of Artificial Intelligence</i> <span class="ccf">CCF C</span> <span class="ccf jcr">JCR Q1</span></div>
               <p class="authors">Yimin Yin<sup class="m">*</sup>, <span class="me">Renye Zhang</span><sup class="m">*</sup>, Pengfei Liu, Wanxia Deng, Dayu Hu, Siliang He, Chen Li, Jinghua Zhang<sup class="m">†</sup></p>
             </li>
@@ -388,7 +397,7 @@ a.row:hover .arrow { color: var(--accent); transform: translateX(4px); }
           <div class="year">2023</div>
           <ul class="pubs">
             <li class="pub">
-              <h3><a href="https://arxiv.org/abs/2207.02148" target="_blank" rel="noopener">Deep Learning for Finger Vein Recognition: A Brief Survey of Recent Trend</a></h3>
+              <h3>Deep Learning for Finger Vein Recognition: A Brief Survey of Recent Trend</h3>
               <div class="venue"><i>International Symposium on Image Computing and Digital Medicine</i></div>
               <p class="authors"><span class="me">Renye Zhang</span>, Yimin Yin, Wanxia Deng, Chen Li, Jinghua Zhang</p>
             </li>
